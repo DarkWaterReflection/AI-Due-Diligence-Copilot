@@ -1,0 +1,93 @@
+name: Deploy Backend (Cloud Run)
+
+# Builds the backend image, pushes it to Google Artifact Registry, and deploys
+# to Cloud Run. Triggers on published GitHub releases (recommended) and can be
+# run manually. The FRONTEND deploys separately via Vercel's git integration
+# (no job here — see docs/DEPLOYMENT.md).
+#
+# ---------------------------------------------------------------------------
+# Required GitHub repository configuration before this workflow can run:
+#
+#   Secrets:
+#     GCP_WORKLOAD_IDENTITY_PROVIDER  # OIDC provider resource name (preferred)
+#     GCP_SERVICE_ACCOUNT             # deployer service account email
+#     # --- or, if not using Workload Identity Federation: ---
+#     GCP_SA_KEY                      # JSON key (less preferred; long-lived)
+#
+#   Variables (Settings -> Secrets and variables -> Actions -> Variables):
+#     GCP_PROJECT_ID                  # e.g. my-gcp-project
+#     GCP_REGION                      # e.g. us-central1
+#     GAR_REPOSITORY                  # Artifact Registry repo, e.g. dd-copilot
+#     CLOUD_RUN_SERVICE               # e.g. dd-copilot-backend
+# ---------------------------------------------------------------------------
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # required for Workload Identity Federation (OIDC)
+
+env:
+  IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.GAR_REPOSITORY }}/backend
+
+jobs:
+  deploy:
+    name: Build, push & deploy backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          # Preferred: keyless auth via Workload Identity Federation.
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          # Alternative (comment the two lines above, uncomment below):
+          # credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+
+      - name: Build & push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+
+      - name: Deploy to Cloud Run
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ vars.CLOUD_RUN_SERVICE }}
+          region: ${{ vars.GCP_REGION }}
+          image: ${{ env.IMAGE }}:${{ github.sha }}
+          # Non-secret runtime config. Secrets are wired from Secret Manager
+          # below so they never appear in logs or the service revision spec.
+          env_vars: |
+            ENVIRONMENT=production
+            ANTHROPIC_MODEL=claude-sonnet-5
+          # Map Cloud Run secrets (create these in Secret Manager first):
+          #   gcloud secrets create anthropic-api-key --data-file=-
+          secrets: |
+            ANTHROPIC_API_KEY=anthropic-api-key:latest
+            QDRANT_URL=qdrant-url:latest
+            QDRANT_API_KEY=qdrant-api-key:latest
+          flags: >-
+            --allow-unauthenticated
+            --port=8000
+            --cpu=1
+            --memory=1Gi
+            --concurrency=8
+            --min-instances=0
+            --max-instances=10
+            --timeout=600

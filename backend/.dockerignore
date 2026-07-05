@@ -1,0 +1,35 @@
+# Keep the backend build context small and secret-free.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Local data / caches (must not leak into the image).
+*.db
+*.sqlite3
+data/
+.cache/
+uploads/
+exports/
+
+# Tests aren't needed in the runtime image.
+tests/
+
+# Secrets & local config.
+.env
+.env.*
+!.env.example
+
+# Editor / OS noise.
+.DS_Store
+.idea/
+.vscode/
+*.log

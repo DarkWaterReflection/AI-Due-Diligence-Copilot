@@ -1,0 +1,51 @@
+# --- Python (backend) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases / caches
+*.db
+*.sqlite
+*.sqlite3
+.cache/
+backend/.cache/
+
+# --- Node (frontend) ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+coverage/
+*.tsbuildinfo
+# Compiled output of vite.config.ts (tsc -b build reference); Vite uses the .ts.
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# --- Claude Code / Ruflo tooling & swarm state (local dev only) ---
+.claude/
+.claude-flow/
+.swarm/
+.ruflo/
+ruvector.db
+memory/
+
+# --- Secrets / environment ---
+.env
+.env.*
+!.env.example
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

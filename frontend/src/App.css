@@ -1,0 +1,178 @@
+/* Application shell layout: fixed sidebar rail + scrolling workspace column.
+ * Feature-level styling lives in each component's own stylesheet; this file
+ * owns only the shell (layout, sidebar, top bar). */
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 244px 1fr;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---- Sidebar ------------------------------------------------------------- */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.sidebar-brand-name { font-weight: 650; font-size: 14px; }
+.sidebar-brand-sub { font-size: 11px; }
+
+.sidebar-groups {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 10px 16px;
+}
+
+.sidebar-group { margin-top: 14px; }
+.sidebar-group:first-child { margin-top: 4px; }
+
+.sidebar-group-label {
+  display: block;
+  padding: 0 8px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 1px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 550;
+  text-align: left;
+  transition: background 0.12s, color 0.12s;
+}
+.sidebar-item:hover { background: var(--bg-hover); color: var(--text); }
+
+.sidebar-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.sidebar-item.active svg { color: var(--accent); }
+
+.sidebar-item-label { flex: 1; }
+
+.sidebar-item-badge {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+.sidebar-item.active .sidebar-item-badge {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* ---- Workspace ----------------------------------------------------------- */
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-app);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-app);
+}
+
+.topbar-heading { display: flex; align-items: baseline; gap: 10px; }
+.topbar-title { font-size: 17px; }
+.topbar-group { font-size: 12px; }
+
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+
+.health-dot { display: inline-flex; align-items: center; gap: 7px; }
+.health-blip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  box-shadow: 0 0 0 3px transparent;
+}
+.health-text { font-size: 12px; }
+
+.health-ok .health-blip { background: var(--success); box-shadow: 0 0 0 3px var(--success-soft); }
+.health-down .health-blip { background: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+.health-unknown .health-blip { background: var(--warning); box-shadow: 0 0 0 3px var(--warning-soft); }
+
+.theme-toggle { font-size: 15px; line-height: 1; padding: 6px 10px; }
+
+/* ---- Active view --------------------------------------------------------- */
+
+.view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.view-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px;
+}
+
+/* Narrow viewports: collapse the rail to an icon-ish strip. */
+@media (max-width: 860px) {
+  .app-layout { grid-template-columns: 68px 1fr; }
+  .sidebar-brand-text,
+  .sidebar-group-label,
+  .sidebar-item-label,
+  .health-text { display: none; }
+  .sidebar-item { justify-content: center; padding: 10px; }
+  .view-inner { padding: 16px; }
+}

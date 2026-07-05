@@ -1,0 +1,17 @@
+# Keep the frontend build context small.
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Secrets & local env.
+.env
+.env.*
+!.env.example
+
+# Editor / OS noise.
+.DS_Store
+.idea/
+.vscode/
+*.log
+npm-debug.log*

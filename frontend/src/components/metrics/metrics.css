@@ -1,0 +1,24 @@
+.metrics-panel { display: flex; flex-direction: column; gap: 16px; }
+.metrics-head { display: flex; align-items: center; justify-content: space-between; }
+.metrics-head h3 { font-size: 15px; }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.metrics-lower { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.metrics-tokens, .metrics-risk { padding: 16px 18px; }
+.metrics-tokens h4, .metrics-risk h4 { font-size: 13px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.token-rows { display: flex; flex-direction: column; gap: 8px; }
+.token-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 4px 0; }
+.token-row.strong { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 2px; font-weight: 650; }
+.token-row.strong .mono { color: var(--accent); }
+
+.metrics-risk-body { display: flex; align-items: center; gap: 16px; }
+.metrics-risk-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.metrics-risk-legend li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.metrics-risk-legend li .muted { margin-left: auto; font-variant-numeric: tabular-nums; }
+.metrics-risk-swatch { width: 10px; height: 10px; border-radius: 3px; }

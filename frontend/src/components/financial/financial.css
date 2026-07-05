@@ -1,0 +1,25 @@
+.fin-dash { display: flex; flex-direction: column; gap: 18px; }
+.fin-head { display: flex; align-items: center; justify-content: space-between; }
+.fin-head h3 { font-size: 15px; }
+
+.fin-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.fin-metric { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fin-metric-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+.fin-metric-value { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.fin-metric-period { font-size: 11px; }
+.fin-spark { margin: 4px -4px 0; }
+
+.fin-trends {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+.fin-trend { padding: 14px 16px 8px; }
+.fin-trend-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.fin-trend-head h4 { font-size: 13.5px; }
+.fin-trend-head span { font-size: 11px; }
+.fin-notes { font-size: 12.5px; font-style: italic; }

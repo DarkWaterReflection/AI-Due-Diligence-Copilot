@@ -1,0 +1,50 @@
+# AI Due Diligence Copilot — backend dependencies.
+# Owned by the architect agent. Other agents: DO NOT edit; report missing
+# deps in your final message and they will be added here.
+# Targets Python 3.11+ on Windows (no torch/heavy native builds).
+
+# --- Web framework & server ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic>=2.9,<3
+pydantic-settings==2.7.1
+
+# --- LLM provider ---
+anthropic==0.69.0
+
+# --- Vector store & retrieval ---
+qdrant-client==1.12.2
+fastembed==0.5.1          # dense embeddings (ONNX, no torch); default BGE-small-en
+rank-bm25==0.2.2          # lexical/BM25 retrieval for hybrid search
+
+# --- Document parsing ---
+pypdf==5.1.0
+pdfplumber==0.11.5        # table extraction from PDFs
+python-pptx==1.0.2
+python-docx==1.1.2
+openpyxl==3.1.5           # XLSX
+pandas==2.2.3             # tabular normalization (CSV/XLSX)
+pillow==10.4.0            # image handling (pinned <11 for fastembed 0.5.1 compat)
+pytesseract==0.3.13       # OCR wrapper (requires Tesseract binary on host)
+
+# --- Report generation & export ---
+jinja2==3.1.5             # HTML/MD templating
+markdown==3.7             # markdown -> HTML
+reportlab==4.2.5          # PDF generation (pure-Python, Windows-friendly)
+
+# --- Persistence ---
+sqlalchemy==2.0.36
+greenlet>=3.1,<4          # required by SQLAlchemy's async engine
+aiosqlite==0.20.0         # async SQLite driver for metadata/session store
+
+# --- HTTP / utilities ---
+httpx==0.28.1
+python-dotenv==1.0.1
+tenacity==9.0.0           # retry/backoff for LLM & vector calls
+tiktoken==0.8.0           # token counting for cost accounting
+
+# --- Testing ---
+pytest==8.3.4
+pytest-asyncio==0.25.2
+pytest-cov==6.0.0

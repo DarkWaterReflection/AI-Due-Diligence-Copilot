@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="AI Due Diligence Copilot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e14"/>
+      <stop offset="0.55" stop-color="#121722"/>
+      <stop offset="1" stop-color="#171d2b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4f7cff"/>
+      <stop offset="1" stop-color="#a880ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#4f7cff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#4f7cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#33405a" stroke-opacity="0.6"/>
+
+  <!-- Logo mark -->
+  <g transform="translate(64,64)">
+    <rect width="72" height="72" rx="16" fill="url(#accent)"/>
+    <text x="36" y="47" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">DD</text>
+  </g>
+
+  <!-- Title -->
+  <text x="160" y="98" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="46" font-weight="800" fill="#e6eaf2">AI Due Diligence Copilot</text>
+  <text x="162" y="140" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="500" fill="#9aa6bd">Turn an entire data room into an evidence-cited investment recommendation.</text>
+
+  <!-- Feature chips -->
+  <g font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600">
+    <g transform="translate(64,196)">
+      <rect width="196" height="40" rx="20" fill="#1c2333" stroke="#33405a"/>
+      <circle cx="24" cy="20" r="4" fill="#35c98a"/>
+      <text x="40" y="26" fill="#c9d3e6">Hybrid RAG + Citations</text>
+    </g>
+    <g transform="translate(276,196)">
+      <rect width="212" height="40" rx="20" fill="#1c2333" stroke="#33405a"/>
+      <circle cx="24" cy="20" r="4" fill="#eab452"/>
+      <text x="40" y="26" fill="#c9d3e6">13-Category Risk Engine</text>
+    </g>
+    <g transform="translate(504,196)">
+      <rect width="206" height="40" rx="20" fill="#1c2333" stroke="#33405a"/>
+      <circle cx="24" cy="20" r="4" fill="#56b6e0"/>
+      <text x="40" y="26" fill="#c9d3e6">Financial Extraction</text>
+    </g>
+    <g transform="translate(726,196)">
+      <rect width="188" height="40" rx="20" fill="#1c2333" stroke="#33405a"/>
+      <circle cx="24" cy="20" r="4" fill="#a880ff"/>
+      <text x="40" y="26" fill="#c9d3e6">IC Report Export</text>
+    </g>
+  </g>
+
+  <!-- Evidence badge, right side -->
+  <g transform="translate(880,54)" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+    <rect width="256" height="104" rx="14" fill="#0e131d" stroke="#232c3d"/>
+    <text x="20" y="34" font-size="13" font-weight="600" fill="#6b7688">EVERY CLAIM LABELED</text>
+    <g font-size="14" font-weight="600">
+      <circle cx="26" cy="58" r="5" fill="#35c98a"/><text x="40" y="63" fill="#c9d3e6">Verified Fact</text>
+      <circle cx="26" cy="82" r="5" fill="#56b6e0"/><text x="40" y="87" fill="#c9d3e6">Reasonable Inference</text>
+    </g>
+    <g transform="translate(150,44)" font-size="14" font-weight="600">
+      <circle cx="6" cy="14" r="5" fill="#eab452"/><text x="20" y="19" fill="#c9d3e6">Open</text>
+      <text x="20" y="37" fill="#c9d3e6">Assumption</text>
+    </g>
+  </g>
+
+  <rect x="0" y="308" width="1200" height="12" rx="6" fill="url(#accent)" opacity="0.9"/>
+</svg>

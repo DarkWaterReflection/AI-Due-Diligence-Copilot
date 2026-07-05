@@ -1,0 +1,48 @@
+.risk-dash { display: flex; flex-direction: column; gap: 18px; }
+
+.risk-summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.risk-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  border-top: 3px solid var(--sev);
+  min-width: 92px;
+  transition: background 0.15s, transform 0.05s;
+}
+.risk-stat:hover { background: var(--bg-hover); }
+.risk-stat.active { background: color-mix(in srgb, var(--sev) 14%, transparent); }
+.risk-stat-count { font-size: 24px; font-weight: 700; color: var(--sev); line-height: 1; }
+.risk-stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: var(--text-muted); }
+.risk-summary-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+.risk-categories { display: flex; flex-direction: column; gap: 20px; }
+.risk-category-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.risk-category-head h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.risk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+
+.risk-card {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text-faint);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.risk-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; cursor: pointer; }
+.risk-card-title { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.risk-card-title h5 { font-size: 14px; font-weight: 600; margin: 0; }
+.risk-card-desc { font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
+.risk-card-detail { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+.risk-detail-row { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+.risk-detail-row span:first-child { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
