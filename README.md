@@ -321,8 +321,8 @@ Containerized and CI-ready. Frontend → Vercel/static host · Backend → Googl
 
 ---
 
-## 📜 License & disclaimer
+## 📜 Disclaimer
 
-Released under the **MIT License**. This tool assists analysis; it does **not** provide investment advice. All outputs should be reviewed by a qualified professional before any investment decision.
+This tool assists analysis; it does **not** provide investment advice. All outputs should be reviewed by a qualified professional before any investment decision.
 
 <p align="center"><sub>Built as a production-grade, evidence-first alternative to "ChatGPT for due diligence."</sub></p>
